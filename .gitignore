@@ -1,0 +1,23 @@
+node_modules/
+.nuxt/
+.output/
+.env*
+
+# Build output
+/dist
+
+# Local previews
+/previews/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+
+# Local development
+.cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
