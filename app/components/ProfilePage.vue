@@ -42,7 +42,16 @@ const desc = item
     );
 const base = useRuntimeConfig().public.siteUrl.replace(/\/$/, "");
 const image = base + "/" + (item ? item[1] + ".jpg" : "social.jpg");
+const coverSet = name => [400, 800, 1280]
+  .map(w => `/optimized/${name}-${w}.webp ${w}w`).join(", ");
+const font = t("/inter-latin-wght-normal.woff2", "/cairo-arabic-wght-normal.woff2");
+useHead({ link: [{ rel: "preload", as: "font", type: "font/woff2", crossorigin: "anonymous", href: font }] });
 useSeoMeta({
+  ogUrl: base ? base + home + path : undefined,
+  ogSiteName: "BarakatDev",
+  ogImageAlt: item ? item[0] : "Mostafa Barakat | Full-Stack Software Engineer",
+  ogImageWidth: 1280,
+  ogImageHeight: 640,
   title,
   description: desc,
   ogTitle: title,
@@ -70,10 +79,26 @@ useHead({
       type: "application/ld+json",
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "Person",
-        name: "Mostafa Barakat",
-        jobTitle: "Full-Stack Software Engineer",
-        sameAs: [links.LinkedIn, github],
+        "@graph": [
+          {
+            "@type": "Person", "@id": base + "/#mostafa",
+            name: "Mostafa Barakat", alternateName: "مصطفى بركات",
+            jobTitle: "Full-Stack Software Engineer",
+            url: base + "/", image: base + "/avatar.jpg",
+            sameAs: [links.LinkedIn, github],
+          },
+          {
+            "@type": "WebSite", "@id": base + "/#website",
+            name: "BarakatDev", url: base + "/", inLanguage: ["en", "ar"],
+            author: { "@id": base + "/#mostafa" },
+          },
+          {
+            "@type": "WebPage", name: title, description: desc,
+            url: base + home + path, inLanguage: t("en", "ar"),
+            isPartOf: { "@id": base + "/#website" },
+            author: { "@id": base + "/#mostafa" },
+          },
+        ],
       }),
     },
   ],
@@ -202,6 +227,8 @@ const projectLink = (n) =>
         <div class="photo">
           <img
             src="/avatar.jpg"
+            fetchpriority="high"
+            loading="eager"
             alt="Mostafa Barakat"
             width="460"
             height="460"
@@ -231,7 +258,10 @@ const projectLink = (n) =>
             :key="repo"
           >
             <a :href="home + 'projects/' + slugs[j] + '/'" :aria-label="name"
-              ><img :src="'/' + img + '.jpg'" width="1280" height="640" alt=""
+              ><img :src="'/' + img + '.jpg'"
+                :srcset="coverSet(img)"
+                sizes="(max-width: 730px) 91vw, (max-width: 980px) 45vw, (max-width: 1253px) 30vw, 366px"
+                loading="lazy" decoding="async" width="1280" height="640" alt=""
             /></a>
             <div>
               <h3>{{ name }}</h3>
@@ -321,7 +351,9 @@ const projectLink = (n) =>
             }}</a>
           </div>
         </div>
-        <img :src="'/' + item[1] + '.jpg'" :alt="item[0]" />
+        <img :src="'/' + item[1] + '.jpg'"
+             :srcset="coverSet(item[1])" sizes="(max-width: 730px) 91vw, (max-width: 1253px) 36vw, 440px"
+             fetchpriority="high" :alt="item[0]" />
       </section>
       <section>
         <h2>{{ t("Case study", "دراسة الحالة") }}</h2>

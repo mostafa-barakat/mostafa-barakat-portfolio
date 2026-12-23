@@ -28,3 +28,21 @@ if(!home.includes('noindex')){
 }
 console.log(count+' pages, 15 gallery images, 3 PDFs and local paths OK.')
 console.log(home.includes('noindex')?'Preview mode (noindex).':'Indexing enabled. Verify the production origin before release.')
+
+for (const prefix of ['/','/ar/']) for (const slug of ['', ...slugs]) {
+  const route = prefix + (slug ? 'projects/' + slug + '/' : '')
+  const page = read(route + 'index.html')
+  for (const [,set] of page.matchAll(/ srcset="([^"]+)"/g)) {
+    for (const entry of set.split(',')) {
+      const file = entry.trim().split(/\s+/)[0]
+      assert(fs.existsSync(root + file), 'Missing image ' + file)
+    }
+  }
+  if (!home.includes('noindex')) {
+    const origin = read('/sitemap.xml').match(/<loc>(https?:\/\/[^/]+)/)[1]
+    assert(page.includes('rel="canonical" href="' + origin + route + '"'), route)
+    for (const lang of ['en','ar','x-default']) assert(page.includes('hreflang="' + lang + '"'), route)
+    assert(!page.includes('noindex'), route)
+  }
+}
+console.log('Responsive sources and route checks OK')
