@@ -15,6 +15,11 @@ export default defineNuxtConfig({
     head: {
       link: [{ rel: "icon", href: "/favicon.svg" }],
       script: [
+        ...(process.env.VERCEL_ENV === "production" && base ? [
+          { innerHTML: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};" },
+          { src: "/_vercel/insights/script.js", defer: true },
+          { src: "/_vercel/speed-insights/script.js", defer: true },
+        ] : []),
         {
           innerHTML:
             "try{document.documentElement.dataset.mode=localStorage.getItem('mode')||'dark'}catch{}",

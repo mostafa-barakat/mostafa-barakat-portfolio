@@ -10,6 +10,9 @@ for(const prefix of ['/','/ar/'])for(const slug of ['',...slugs]){
  assert(html.includes('<h1') && html.includes('dir="'+(prefix==='/'?'ltr':'rtl')+'"'),route)
  for(const [,href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
   const path=href.split(/[?#]/)[0]
+  // Only these two scripts are served by Vercel after deployment.
+  if (process.env.VERCEL_ENV === 'production' &&
+      ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'].includes(path)) continue
   assert(fs.existsSync(root+path),route+' missing '+path)
  }
  if(slug && slug!=='souqhub')assert(html.includes('_Showcase.pdf'),route)
