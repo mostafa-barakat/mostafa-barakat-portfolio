@@ -200,9 +200,10 @@ const projectLink = (n) =>
       </div>
     </div>
   </header>
-  <main>
+  <main class="story" :class="{ study: item }">
+    <StoryScene :project="id" />
     <template v-if="!item">
-      <section id="intro">
+      <div class="launch"><section id="intro">
         <div>
           <small
             >{{ t("Gaza, Palestine", "غزة، فلسطين") }} &nbsp; / &nbsp;
@@ -234,7 +235,8 @@ const projectLink = (n) =>
             height="460"
           />
         </div>
-      </section>
+        <a class="continue" href="#about">↓ &nbsp; {{ t("Scroll to explore", "مرّر للاستكشاف") }}</a>
+      </section></div>
       <section id="about" class="split">
         <div>
           <small>01 / {{ t("About", "نبذة") }}</small>
@@ -250,8 +252,8 @@ const projectLink = (n) =>
         </p>
       </section>
       <section id="work">
-        <small>02 / {{ t("Portfolio", "أعمالي") }}</small>
-        <h2>{{ t("Selected projects", "مشاريع مختارة") }}</h2>
+        <div class="chapter"><small>02 / {{ t("Portfolio", "أعمالي") }}</small>
+        <h2>{{ t("Selected projects", "مشاريع مختارة") }}</h2></div>
         <div class="grid">
           <article
             v-for="([name, img, stack, repo, role, detail], j) in work"
@@ -260,7 +262,7 @@ const projectLink = (n) =>
             <a :href="home + 'projects/' + slugs[j] + '/'" :aria-label="name"
               ><img :src="'/' + img + '.jpg'"
                 :srcset="coverSet(img)"
-                sizes="(max-width: 730px) 91vw, (max-width: 980px) 45vw, (max-width: 1253px) 30vw, 366px"
+                sizes="(max-width: 730px) 91vw, (max-width: 1253px) 58vw, 720px"
                 loading="lazy" decoding="async" width="1280" height="640" alt=""
             /></a>
             <div>
@@ -312,7 +314,7 @@ const projectLink = (n) =>
           </div>
         </div>
       </section>
-      <section>
+      <section id="learning">
         <small>05 / {{ t("Learning", "الدراسة") }}</small>
         <h2>{{ t("Education & training", "التعليم والتدريب") }}</h2>
         <div class="pair">
@@ -332,7 +334,7 @@ const projectLink = (n) =>
       </section>
     </template>
     <template v-else
-      ><section id="intro">
+      ><div class="launch"><section id="intro">
         <div>
           <a :href="home + '#work'">{{ t("All projects", "كل المشاريع") }}</a>
           <h1>{{ item[0] }}</h1>
@@ -352,10 +354,11 @@ const projectLink = (n) =>
           </div>
         </div>
         <img :src="'/' + item[1] + '.jpg'"
-             :srcset="coverSet(item[1])" sizes="(max-width: 730px) 91vw, (max-width: 1253px) 36vw, 440px"
+             :srcset="coverSet(item[1])" sizes="(max-width: 730px) 91vw, (max-width: 1253px) 43vw, 530px"
              fetchpriority="high" :alt="item[0]" />
-      </section>
-      <section>
+        <a class="continue" href="#case">↓ &nbsp; {{ t("Explore case study", "استكشف دراسة الحالة") }}</a>
+      </section></div>
+      <section id="case">
         <h2>{{ t("Case study", "دراسة الحالة") }}</h2>
         <div class="grid">
           <div class="box" v-for="(part, j) in studies[id]" :key="j">
@@ -372,7 +375,7 @@ const projectLink = (n) =>
           </div>
         </div>
       </section>
-      <section>
+      <section id="gallery">
         <h2>{{ t("Project Gallery", "معرض المشروع") }}</h2>
         <div class="pair">
           <button
@@ -391,7 +394,7 @@ const projectLink = (n) =>
         </div>
       </section>
       <dialog
-        ref="modal"
+        ref="modal" data-lenis-prevent
         @keydown.left="move(t(-1, 1))"
         @keydown.right="move(t(1, -1))"
         :aria-label="item[0]"
