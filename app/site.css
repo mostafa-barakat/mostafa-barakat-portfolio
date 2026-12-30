@@ -552,3 +552,611 @@ section {
     flex: 1;
   }
 }
+
+/* Scroll narrative */
+.story {
+  isolation: isolate;
+}
+.orbit,
+.reading {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  inset-inline-start: 0;
+}
+.orbit {
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.reading {
+  height: 3px;
+  background: var(--a);
+  width: calc(100% * var(--progress, 0));
+  z-index: 8;
+}
+.story section {
+  min-height: calc(100svh - 76px);
+  align-content: center;
+  display: grid;
+  animation: none;
+}
+.story #intro {
+  position: relative;
+  padding: 60px 0 90px;
+}
+.story .photo {
+  width: 72%;
+  padding: 5px;
+  box-shadow: 0 0 100px #22f3c62b;
+}
+.story h1 {
+  font-size: clamp(54px, 7.4vw, 104px);
+  line-height: 1.02;
+}
+.story h1:after {
+  content: ".";
+  color: var(--a);
+}
+.story h2 {
+  font-size: clamp(42px, 5.5vw, 78px);
+}
+.story small {
+  color: var(--a);
+}
+.story #intro small:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--green);
+  margin-inline-end: 10px;
+}
+.continue {
+  position: absolute;
+  bottom: 24px;
+  color: var(--soft);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.story .split p {
+  font-size: clamp(21px, 2.15vw, 32px);
+  color: var(--fg);
+}
+.story #work {
+  grid-template-columns: 1fr 1.8fr;
+  align-items: start;
+  gap: 4%;
+  padding-block: 12vh;
+}
+.chapter {
+  position: sticky;
+  top: 35vh;
+}
+.story .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18vh;
+}
+.story article {
+  box-shadow: 0 28px 65px #0002;
+}
+.story article h3 {
+  font-size: clamp(28px, 3vw, 46px);
+  margin-bottom: 6px;
+}
+.story article > div {
+  padding: clamp(18px, 2.5vw, 38px);
+}
+.story article .actions {
+  justify-content: space-between;
+}
+.story #contact {
+  justify-items: center;
+  text-align: center;
+}
+html[lang="ar"] .story :is(h1, h2, .continue, small) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+@media (max-width: 730px) {
+  .story #intro {
+    padding: 44px 0 68px;
+    gap: 38px;
+  }
+  .story .photo {
+    width: min(49vw, 220px);
+    margin: 0;
+    grid-row: 1;
+  }
+  .story h1 {
+    font-size: clamp(36px, 10.7vw, 66px);
+  }
+  .story #work {
+    display: block;
+  }
+  .chapter {
+    position: static;
+  }
+  .story .grid {
+    gap: 10vh;
+  }
+  .story #intro small {
+    font-size: 12px;
+  }
+  .story .actions {
+    gap: 10px;
+  }
+  .story .split p {
+    font-size: 20px;
+  }
+}
+
+/* Continuous scene and chapter choreography */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+html:has(.story) header {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(18px);
+}
+.story {
+  --in: 0;
+  --out: 0;
+  --lift: 0;
+  --cut: 0;
+  --side: 1;
+}
+.story:dir(rtl) {
+  --side: -1;
+}
+.story #intro {
+  background: none;
+  gap: 5%;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.story #intro,
+.story section {
+  border: 0;
+  animation: none;
+  min-height: calc(100svh - 76px);
+}
+.story #intro .photo {
+  width: 69%;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  box-shadow:
+    0 0 38px #35dcca42,
+    0 25px 80px #03091880;
+}
+.story #intro .photo img {
+  filter: saturate(0.85);
+}
+.story #intro p {
+  text-wrap: pretty;
+}
+.story #intro .btn {
+  box-shadow: 0 8px 40px #41dcc723;
+}
+.story h2,
+.story h1 {
+  text-wrap: balance;
+}
+.story :is(.box, article, .shot) {
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  border-color: color-mix(in srgb, var(--a) 21%, transparent);
+  box-shadow: 0 22px 60px #02051424;
+}
+.story .box {
+  padding: clamp(21px, 2.3vw, 38px);
+}
+.story article > div {
+  background: var(--card);
+}
+.story .job {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--card) 64%, transparent),
+    transparent
+  );
+  padding-block: 28px;
+  border-inline-start-color: var(--a);
+}
+.story .job:before {
+  top: 36px;
+  box-shadow: 0 0 20px var(--a);
+}
+.story .job h3 {
+  font-size: clamp(24px, 3vw, 40px);
+}
+.story #contact h2 {
+  font-size: clamp(42px, 7vw, 105px);
+}
+.story #contact .actions,
+.story .mail {
+  justify-content: center;
+}
+.study #intro h1 {
+  font-size: clamp(40px, 5.8vw, 85px);
+  overflow-wrap: anywhere;
+}
+.study #intro small:before {
+  display: none;
+}
+.study #intro > img {
+  box-shadow: 0 24px 80px #0006;
+  border: 1px solid var(--line);
+}
+.study #case .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.study #case .box small {
+  font-size: 32px;
+  font-weight: 300;
+}
+.study #gallery {
+  gap: 5vh;
+}
+.study .shot {
+  padding: 12px 12px 22px;
+}
+.study .pager {
+  min-height: 35svh;
+}
+.story .continue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.story .continue:after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: var(--a);
+}
+@media (min-width: 981px) {
+  .study #gallery .pair {
+    gap: 10vh 3vw;
+    padding-bottom: 12vh;
+  }
+  .study .shot:nth-child(even) {
+    position: relative;
+    top: 10vh;
+  }
+  .story #work .grid {
+    gap: 32vh;
+  }
+}
+@media (max-width: 980px) {
+  .study #case .grid {
+    grid-template-columns: 1fr;
+  }
+  .story #work {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+@media (max-width: 730px) {
+  .story #intro,
+  .story #work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story #intro {
+    gap: 42px;
+    padding-block: 56px 76px;
+  }
+  .story #intro .photo {
+    width: min(46vw, 210px);
+  }
+  .study #intro > img {
+    grid-row: 1;
+    width: 83%;
+    justify-self: center;
+  }
+  .story #intro p {
+    font-size: 16px;
+  }
+  .story section {
+    min-height: calc(100svh - 64px);
+  }
+  .story #intro h1 {
+    font-size: clamp(34px, 10.3vw, 62px);
+  }
+  .study #gallery .pair {
+    gap: 8vh;
+  }
+  .story .job {
+    padding-inline-start: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 731px) and (min-height: 720px) {
+    .launch {
+      padding-bottom: 0;
+      height: auto;
+    }
+    .launch:after {
+      content: "";
+      display: block;
+      height: 44svh;
+    }
+    .story .launch #intro {
+      position: sticky;
+      top: 76px;
+    }
+  }
+  .story #intro > div:first-child {
+    transform: perspective(1200px)
+      translate3d(
+        calc(-10vw * var(--lift) * var(--side)),
+        calc(-9vh * var(--lift)),
+        calc(-320px * var(--lift))
+      )
+      rotateY(calc(24deg * var(--lift) * var(--side)));
+    opacity: calc(1 - var(--lift) * 0.88);
+  }
+  .story #intro .photo,
+  .study #intro > img {
+    transform: perspective(1150px) rotateX(var(--pitch, 0deg))
+      rotateY(var(--yaw, 0deg)) scale(calc(1 + var(--lift) * 0.36));
+    opacity: calc(1 - var(--lift));
+  }
+  .story #intro > .continue {
+    opacity: calc(1 - var(--lift) * 3);
+  }
+  .story
+    :is(
+      section:not(#intro) > h2,
+      .chapter,
+      #about > *,
+      article,
+      .box,
+      .job,
+      .shot,
+      .pager,
+      #contact > :not(h2)
+    ) {
+    opacity: calc(1 - 0.88 * var(--in) - 0.86 * var(--out));
+    transform: perspective(1200px)
+      translate3d(
+        0,
+        calc(5vh * var(--in) - 3vh * var(--out)),
+        calc(-340px * var(--in) - 260px * var(--out))
+      )
+      rotateX(calc(18deg * var(--in) - 12deg * var(--out)));
+    transition: border-color 0.2s;
+  }
+  .story :is(article, .shot, .box):nth-child(odd) {
+    rotate: y calc(var(--side) * var(--in) * -12deg);
+  }
+  .story :is(article, .shot, .box):nth-child(even) {
+    rotate: y calc(var(--side) * var(--in) * 12deg);
+  }
+  .story :is(article, .shot) img {
+    transition: transform 0.7s;
+  }
+  .story article > a:first-child {
+    overflow: hidden;
+  }
+  .story article:hover img {
+    transform: scale(1.045);
+  }
+  .story .shot:hover img {
+    transform: scale(0.97);
+  }
+  .story :focus-within:is(article, .shot, .box, .pager, #intro > div) {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .reading {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: depart 0.43s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: enter-page 0.62s cubic-bezier(0.18, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes enter-page {
+  from {
+    opacity: 0;
+    transform: scale(0.91);
+  }
+}
+.story .launch.long #intro {
+  position: relative;
+  top: auto;
+}
+.story .long:after {
+  display: none;
+}
+.story .pager a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.story .grid,
+.story .pair,
+.story .box,
+.story section > * {
+  min-width: 0;
+}
+html:has(.story) {
+  overflow-x: clip;
+}
+@media (max-width: 540px) {
+  .study .pager {
+    gap: 10px;
+  }
+  .study .pager b {
+    font-size: 12px;
+  }
+}
+body:has(.story) {
+  overflow-x: clip;
+}
+@media (max-width: 540px) {
+  .story :is(article, .shot, .box):nth-child(n) {
+    rotate: none;
+  }
+}
+
+/* Leave the horizon open between the text and project panels. */
+.story::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 75% 40%, #15516c, #050c1a 78%);
+}
+.story.flight::before {
+  display: none;
+}
+.story.flight::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(2, 7, 19, 0.87),
+      rgba(3, 9, 24, 0.55) 40%,
+      rgba(3, 9, 20, 0.06) 77%
+    ),
+    linear-gradient(0deg, #02071680, transparent 30%);
+}
+.story.flight:dir(rtl)::after {
+  transform: scaleX(-1);
+}
+html[data-mode="light"] .story::before {
+  background: #ecf5ff;
+}
+html[data-mode="light"] .story.flight::after {
+  background: linear-gradient(90deg, #f3f9fff5, #f3f9ffaa 44%, #ffffff28);
+}
+.story section,
+.story footer,
+.story .pager,
+.story .launch {
+  isolation: isolate;
+}
+.story section,
+.story footer,
+.story .pager {
+  text-shadow: 0 2px 14px var(--bg);
+}
+.story :is(.btn, .pill, .box, article, .shot) {
+  text-shadow: none;
+}
+.story #about p,
+.story #contact > p,
+.story .job,
+.story #contact .mail,
+.story #contact .actions {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 30px);
+}
+.story #contact .mail,
+.story #contact .actions {
+  padding: 12px 20px;
+}
+.story #intro .photo {
+  width: 56%;
+  background: var(--bg);
+}
+.story #intro .pill {
+  background: color-mix(in srgb, var(--bg) 73%, transparent);
+}
+.story :is(.box, .shot) {
+  backdrop-filter: blur(16px);
+}
+@media (min-width: 981px) {
+  .story #work {
+    grid-template-columns: 1fr 1.24fr;
+    gap: 11%;
+  }
+  .story #work .grid {
+    gap: 56svh;
+  }
+  .story #about,
+  .story #skills,
+  .story #learning,
+  .study #case,
+  .study #gallery {
+    padding-block: 23svh;
+  }
+  .story #experience {
+    padding-block: 26svh;
+    row-gap: 16svh;
+  }
+  .story #contact {
+    min-height: 115svh;
+  }
+}
+@media (max-width: 730px) {
+  .story #intro .photo {
+    width: min(43vw, 188px);
+  }
+  .story.flight::after {
+    background: linear-gradient(0deg, #050a19ef, #030b20a8 60%, #040b1d36);
+  }
+  html[data-mode="light"] .story.flight::after {
+    background: linear-gradient(0deg, #f3f9fffa, #f3f9ffaf 65%, #ffffff26);
+  }
+  .story .grid {
+    gap: 32svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story.flight::after {
+    display: none;
+  }
+}
+.story #intro > div:first-child {
+  position: relative;
+}
+.story #intro > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: -8% -12%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--bg) 76%, transparent),
+    transparent 72%
+  );
+}
+.story #intro p {
+  color: var(--fg);
+}
+.story .chapter h2,
+.story section > h2,
+.story #about h2 {
+  text-shadow:
+    0 3px 24px var(--bg),
+    0 2px 5px var(--bg);
+}
